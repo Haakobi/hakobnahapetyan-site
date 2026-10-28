@@ -18,7 +18,10 @@ What the site is for:
 - Site text, work areas, credits, reader builds: `src/content/site.ts`
 - Posts: one markdown file per post in `src/content/posts/`; the file name is the URL slug.
   Frontmatter: `title`, `description`, `date`, `tags: [A, B]`, `readingTime`, optional
-  `credits: [hedgicore]`, `canonical`, and `draft: true` to keep a post hidden.
+  `credits: [hedgicore]` and `canonical`.
+- Drafts: `src/content/drafts/`. They show on the local dev server (`bun run dev`) and are left out of the
+  production build. Move a file to `posts/` to publish it.
+- `code/`: the tested code behind each post, with its tests.
 
 This project was built with [Lovable](https://lovable.dev).
 

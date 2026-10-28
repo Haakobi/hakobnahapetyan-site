@@ -1,0 +1,16 @@
+stage 1 reference      cleared  95   left 77
+stage 2 amount+date    cleared  27   left 50
+stage 3 fuzzy name     cleared  12   left 38
+stage 4 partial/group  cleared  27   left 11
+stage 5 model proposals  queued   11   posted 0
+
+2026-07-19     2412.32  NORTHWIND GRP HOLDINGS  "PART INV-10049"
+
+-> C1  INV-10049                      Northwind Trading Ltd  open   4824.65  diff   2412.33  short   name 0.77  ref yes
+   C2  INV-10076                      Northwind Trading Ltd  open   8098.84  diff   5686.52  short   name 0.77  ref no
+   C3  INV-10084                      Northwind Trading Ltd  open   7582.73  diff   5170.41  short   name 0.77  ref no
+   C4  INV-10132                      Northwind Trading Ltd  open   3255.22  diff    842.90  short   name 0.77  ref no
+   C5  INV-10031                      Greyfield Hotels plc   open   2647.22  diff    234.90  short   name 0.37  ref no
+
+proposal: INV-10049  (0.80)  Reference names this invoice; payer name differs.
+[a] accept   [r] reject   [1-9] pick another candidate

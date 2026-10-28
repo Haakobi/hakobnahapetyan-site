@@ -47,7 +47,7 @@ function BlogIndex() {
               params={{ slug: p.slug }}
               className="group grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:gap-6"
             >
-              <span className="label pt-1">{p.date}</span>
+              <span className="label pt-1">{p.draft ? "Draft" : p.date}</span>
               <span>
                 <span className="text-lg font-medium group-hover:text-signal">{p.title}</span>
                 <span className="mt-2 block text-muted-foreground">{p.description}</span>

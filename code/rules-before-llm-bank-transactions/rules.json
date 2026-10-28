@@ -1,0 +1,47 @@
+{
+  "merchants": {
+    "BOOTS": "Personal care",
+    "MAPLE & CO": "Eating out",
+    "THE GREEN LEAF": "Eating out",
+    "JSMITHCRAFTS": "Shopping",
+    "M CHEN": "Transfers"
+  },
+  "patterns": [
+    [
+      "^(TESCO|SAINSBURYS)",
+      "Groceries"
+    ],
+    [
+      "^(TFL|UBER|SHELL)",
+      "Transport"
+    ],
+    [
+      "^(NETFLIX|SPOTIFY|ICLOUD)",
+      "Subscriptions"
+    ],
+    [
+      "^(PRET|DELIVEROO)",
+      "Eating out"
+    ],
+    [
+      "^AMZN",
+      "Shopping"
+    ],
+    [
+      "PAYROLL",
+      "Income"
+    ],
+    [
+      "\\bRENT\\b",
+      "Housing"
+    ],
+    [
+      "ENERGY",
+      "Utilities"
+    ],
+    [
+      "GYM",
+      "Health and fitness"
+    ]
+  ]
+}

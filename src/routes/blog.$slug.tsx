@@ -57,6 +57,11 @@ function PostPage() {
       <Link to="/blog" className="label hover:text-foreground">
         Writing
       </Link>
+      {post.draft ? (
+        <p className="mt-4 rounded border border-signal px-3 py-2 text-sm text-signal">
+          Draft. Visible only on the local dev server.
+        </p>
+      ) : null}
       <h1 className="mt-4 text-3xl leading-tight font-semibold md:text-[2.4rem]">{post.title}</h1>
       <p className="mt-5 text-lg text-muted-foreground">{post.description}</p>
       <p className="mt-6 label">

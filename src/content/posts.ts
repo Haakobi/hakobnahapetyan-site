@@ -11,10 +11,10 @@ import { marked } from "marked";
  *   readingTime: 9 min
  *   credits: [hedgicore]      # optional, keys of `credits` in site.ts
  *   canonical: https://...    # optional
- *   draft: true               # optional, hidden everywhere until removed
  *   ---
  *
- * The file name is the slug.
+ * The file name is the slug. Drafts go in ./drafts: they show on the local
+ * dev server only and are left out of the production build entirely.
  */
 
 export type Post = {
@@ -30,11 +30,18 @@ export type Post = {
   html: string;
 };
 
-const files = import.meta.glob("./posts/*.md", {
+const published = import.meta.glob("./posts/*.md", {
   query: "?raw",
   import: "default",
   eager: true,
 }) as Record<string, string>;
+
+const drafts = import.meta.env.DEV
+  ? (import.meta.glob("./drafts/*.md", { query: "?raw", import: "default" }) as Record<
+      string,
+      () => Promise<string>
+    >)
+  : {};
 
 function parseValue(raw: string): string | string[] | boolean {
   const v = raw.trim();
@@ -75,14 +82,23 @@ function parse(slug: string, source: string): Post {
     tags: list("tags"),
     credits: list("credits"),
     canonical: text("canonical") || undefined,
-    draft: meta.get("draft") === true,
+    draft: false,
     html: marked.parse(body, { async: false }) as string,
   };
 }
 
-export const posts: Post[] = Object.entries(files)
-  .map(([path, source]) => parse(path.replace(/^.*\/(.*)\.md$/, "$1"), source))
-  .filter((p) => !p.draft)
-  .sort((a, b) => b.date.localeCompare(a.date));
+const slugOf = (path: string) => path.replace(/^.*\/(.*)\.md$/, "$1");
+
+const draftPosts = await Promise.all(
+  Object.entries(drafts).map(async ([path, load]) => ({
+    ...parse(slugOf(path), await load()),
+    draft: true,
+  })),
+);
+
+export const posts: Post[] = [
+  ...Object.entries(published).map(([path, source]) => parse(slugOf(path), source)),
+  ...draftPosts,
+].sort((a, b) => b.date.localeCompare(a.date));
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);

@@ -1,0 +1,26 @@
+rows: 818
+  merchant_map    73    8.9%
+  regex          661   80.8%
+  llm             84   10.3%
+  review           0    0.0%
+unique merchants sent to model: 7, to review: 0
+
+spend by category, 2025 (monthly average)
+  Housing                15000.00   1250.00
+  Groceries               8993.58    749.46
+  Shopping                7456.05    621.34
+  Transport               2722.49    226.87
+  Eating out              2653.70    221.14
+  Personal care           1042.00     86.83
+  Utilities                983.74     81.98
+  Pets                     540.78     45.06
+  Health and fitness       419.88     34.99
+  Subscriptions            311.64     25.97
+  Travel                   186.40     15.53
+
+recurring payments (same amount, regular interval)
+  J HARRIS RENT                 1250.00  monthly  x12
+  PUREGYM LTD                     34.99  monthly  x12
+  SPOTIFY STOCKHOLM               11.99  monthly  x12
+  NETFLIX COM                     10.99  monthly  x12
+  ICLOUD STORAGE APPLE COM BILL     2.99  monthly  x12

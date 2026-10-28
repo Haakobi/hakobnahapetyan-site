@@ -1,0 +1,6 @@
+merchant,count,direction,typical,model_guess,confidence,correct_category
+BOOTS,36,money out,16.88,Health and fitness,0.62,Personal care
+MAPLE & CO,9,money out,42.20,Shopping,0.4,Eating out
+THE GREEN LEAF,16,money out,23.06,Eating out,0.58,Eating out
+JSMITHCRAFTS,11,money out,40.96,Shopping,0.55,Shopping
+M CHEN,1,money in,40.00,Transfers,0.7,Transfers
