@@ -1,204 +1,181 @@
 /**
  * Single source of truth for site content.
- * Swap the placeholder name/contact details here and the whole site updates.
+ * Posts live in src/content/posts/*.md (see posts.ts). Everything else is here.
  */
 
 export const site = {
-  name: "Your Name",
-  role: "AI Automation for Financial Workflows",
+  // TODO(Hakob): full name, email, domain and profile links.
+  name: "Hakob",
+  url: "",
+  role: "AI engineer, finance automation",
   tagline:
-    "I design and ship AI automation that removes manual work from finance teams — reconciliation, reporting, underwriting, diligence and back-office ops.",
+    "I build AI automation for money work: bank statements, invoices, market data and the news that moves it.",
   email: "hello@example.com",
-  location: "Remote / Yerevan",
+  location: "Yerevan, Armenia",
   socials: [
-    { label: "LinkedIn", href: "https://linkedin.com" },
     { label: "GitHub", href: "https://github.com" },
+    { label: "LinkedIn", href: "https://linkedin.com" },
     { label: "Substack", href: "https://substack.com" },
     { label: "Medium", href: "https://medium.com" },
-    { label: "X", href: "https://x.com" },
   ],
 };
 
-export const services = [
-  {
-    slug: "workflow-automation",
-    title: "Financial Workflow Automation",
-    summary:
-      "Map a finance process end to end, then automate the 80% that never needed a human: intake, extraction, matching, approvals, exports.",
-    outcomes: [
-      "Invoice, statement and contract extraction with review queues",
-      "Reconciliation and exception routing",
-      "Month-end close acceleration",
-    ],
-  },
-  {
-    slug: "ai-agents",
-    title: "AI Agents & Copilots",
-    summary:
-      "Retrieval-grounded agents that answer from your own ledgers, policies and documents — with citations, guardrails and audit trails.",
-    outcomes: [
-      "Analyst copilots over internal data rooms",
-      "Deterministic tool-calling pipelines",
-      "Evaluation harnesses before anything ships",
-    ],
-  },
-  {
-    slug: "data-plumbing",
-    title: "Data Plumbing & Integrations",
-    summary:
-      "The unglamorous layer that makes automation real: connectors, schemas, idempotent jobs, observability and cost control.",
-    outcomes: [
-      "ERP / CRM / banking API integrations",
-      "Event-driven pipelines with replay",
-      "Model routing and spend monitoring",
-    ],
-  },
-  {
-    slug: "advisory",
-    title: "Strategic Partner & Advisory",
-    summary:
-      "Embedded partner for teams building AI products: architecture reviews, roadmap sequencing, build-vs-buy, and hands-on delivery.",
-    outcomes: [
-      "90-day automation roadmap",
-      "Risk, compliance and human-in-the-loop design",
-      "Team enablement and handover",
-    ],
-  },
-];
+export const about = {
+  short:
+    "Data scientist with a finance and accounting background. I work on machine learning and business automation, and I write up what I build so other people can use it.",
+  long: [
+    "I came to AI from finance and accounting, so I start where the money is counted: a statement, a ledger, an invoice, a price feed. Most of the work is getting numbers to tie. The model is the smaller part.",
+    "My rule for every build is the same. Deterministic steps carry the load, a model handles the messy tail, and a person makes the decisions that move money. Every model output carries the evidence it used, so it can be checked.",
+    "I work independently, on freelance projects and longer engagements. I am also open to the right full-time role.",
+  ],
+};
 
-export const partners = [
-  { name: "Bonton AI", note: "Applied AI product delivery" },
-  { name: "Hedgecore", note: "Financial systems & infrastructure" },
-  { name: "Robert Yenookyan", note: "Strategy & growth" },
-  { name: "Sevangate", note: "Engineering & operations" },
-];
+/**
+ * Products by other people that my builds use. Credit is shown wherever a
+ * post or build lists the product in `credits`. Disclosure travels with it.
+ */
+export type Credit = {
+  id: string;
+  name: string;
+  href: string;
+  what: string;
+  by: string;
+  byHref: string;
+  disclosure: string;
+};
 
-export type CaseStudy = {
+export const credits: Record<string, Credit> = {
+  hedgicore: {
+    id: "hedgicore",
+    name: "Hedgicore",
+    href: "https://hedgicore.com",
+    what: "Finds and tests spreads between related crypto assets, starting with perpetual futures.",
+    by: "Robert Yenokyan",
+    byHref: "https://robertyenokyan.io",
+    disclosure: "Robert is a friend and I have early access.",
+  },
+};
+
+export const creditList = (ids: string[] = []): Credit[] =>
+  ids.flatMap((id) => (credits[id] ? [credits[id]] : []));
+
+export type Area = {
   slug: string;
+  area: string;
   title: string;
-  client: string;
+  who: string;
   problem: string;
-  approach: string[];
-  result: string[];
+  build: string[];
+  human: string;
   stack: string[];
+  guide?: string;
+  credits?: string[];
 };
 
-export const caseStudies: CaseStudy[] = [
+/**
+ * Case studies are the four kinds of work I sell. Each one links to a guide
+ * on the blog with the working code, so the claim can be checked.
+ */
+export const areas: Area[] = [
   {
-    slug: "invoice-reconciliation-agent",
-    title: "Reconciliation agent for a multi-entity finance team",
-    client: "Financial operations group",
+    slug: "bank-transactions",
+    area: "Personal finance",
+    title: "A year of bank transactions, sorted and summarised",
+    who: "Individuals, accountants who serve them, personal finance apps",
     problem:
-      "Three analysts spent the first ten days of every month matching bank lines to invoices across four entities and two currencies.",
-    approach: [
-      "Mapped the close process and instrumented where time actually went",
-      "Built deterministic matching first, then used an LLM only for the unmatched tail",
-      "Added a review queue where every AI suggestion carries its evidence",
+      "A bank export is a list of merchant strings nobody can read. Sorting it by hand takes an evening a month, and most people stop doing it.",
+    build: [
+      "Clean the export: dates, signs, merchant names",
+      "Rules first, from a merchant map you own",
+      "A model sorts only what the rules miss, into your fixed list of categories",
+      "Anything it is unsure of goes to a short review list, and every fix becomes a rule",
+      "A monthly summary, with recurring subscriptions found by amount and interval",
     ],
-    result: [
-      "Manual matching effort reduced by roughly 70%",
-      "Exceptions triaged the same day instead of at close",
-      "Full audit trail per decision",
-    ],
-    stack: ["Python", "Postgres", "LLM tool-calling", "Event queue"],
+    human: "You confirm the short review list. The rules get better each month.",
+    stack: ["Python", "pandas", "Claude", "SQLite"],
+    guide: "rules-before-llm-bank-transactions",
   },
   {
-    slug: "diligence-copilot",
-    title: "Diligence copilot over a private data room",
-    client: "Investment team",
+    slug: "invoice-matching",
+    area: "Corporate finance",
+    title: "Invoices matched to bank lines, with the evidence on screen",
+    who: "Finance teams, accounting firms, bookkeepers",
     problem:
-      "Every deal restarted the same document archaeology: terms, covenants, revenue quality, buried risks.",
-    approach: [
-      "Chunked and indexed the data room with document-level permissions",
-      "Grounded answers with citations back to page and clause",
-      "Shipped an eval set of real analyst questions before launch",
+      "Matching payments to invoices eats the first days of every close. Partial payments, bank fees and typos in references are where the time goes.",
+    build: [
+      "Exact reference match, then amount and date window, then counterparty name",
+      "Partial payments and one payment covering several invoices",
+      "A model proposes matches for the remaining lines and shows why",
+      "A review queue: one item, its evidence, one action",
+      "Every proposal and decision logged, for audit and for testing the next version",
     ],
-    result: [
-      "First-pass memo drafting cut from days to hours",
-      "Zero uncited answers in production",
-      "Reusable template per deal type",
-    ],
-    stack: ["Vector search", "RAG", "Structured outputs", "Access control"],
+    human: "Nothing posts to the ledger without a person. The model only proposes.",
+    stack: ["Python", "Postgres", "Claude", "Review queue"],
+    guide: "invoice-matching-model-proposes",
   },
   {
-    slug: "underwriting-intake",
-    title: "Automated underwriting intake",
-    client: "Lending operations",
+    slug: "telegram-market-digest",
+    area: "Trading",
+    title: "A market digest in Telegram every morning",
+    who: "Traders, trading groups, desks that live in chat",
     problem:
-      "Applications arrived as email attachments in twelve formats and were re-typed into the core system.",
-    approach: [
-      "Normalised intake into one schema with confidence scores",
-      "Routed low-confidence fields to humans, auto-posted the rest",
-      "Monitored drift and per-document cost",
+      "Checking moves, funding and volume across a watchlist is ten tabs every morning. In chat it takes one message.",
+    build: [
+      "Public exchange data for your watchlist, pulled on a schedule",
+      "A plain table of the numbers that matter to you",
+      "One model call writes a short summary from that table and nothing else",
+      "Sent to your Telegram chat or group, and the table goes out even if the model fails",
     ],
-    result: [
-      "Turnaround time down from days to under an hour",
-      "Re-keying errors effectively eliminated",
-      "Throughput scaled without new headcount",
+    human: "The bot reports. It never trades and it never gives advice.",
+    stack: ["Python", "Telegram Bot API", "Claude", "cron"],
+    guide: "telegram-market-digest-bot",
+    credits: ["hedgicore"],
+  },
+  {
+    slug: "news-index",
+    area: "Investing",
+    title: "A news index: every headline tagged, counted and searchable",
+    who: "Investors, research teams, newsletter writers",
+    problem:
+      "The same story arrives from five feeds in five versions. Reading all of it is a job, and skimming misses the one item that mattered.",
+    build: [
+      "Headlines from public feeds, with the same story merged once",
+      "A model tags each one: asset, event type from a fixed list, tone",
+      "A daily index per asset, stored where you can query it",
+      "Checked against headlines labelled by hand before it runs",
     ],
-    stack: ["Document AI", "Workflow engine", "Webhooks", "Observability"],
+    human: "It is a reading tool. You decide what the news means.",
+    stack: ["Python", "RSS", "Claude", "SQLite"],
+    guide: "llm-news-tagger-index",
   },
 ];
 
-export type Post = {
-  slug: string;
+/** How people hire me. No public prices; scope first. */
+export const engagements = [
+  {
+    title: "A project",
+    body: "One workflow, built and handed over with its code, tests and a short manual. We agree the scope in writing first.",
+  },
+  {
+    title: "Ongoing work",
+    body: "A set number of days each month to build, run and improve automation with your team.",
+  },
+  {
+    title: "A role",
+    body: "I am open to a full-time role on a team building AI for finance.",
+  },
+];
+
+/**
+ * Builds by readers that use the same tools. Shown on /builds once the list
+ * has entries. Each entry links out and credits the tools it uses.
+ */
+export type CommunityBuild = {
   title: string;
-  description: string;
-  date: string;
-  readingTime: string;
-  tags: string[];
-  canonical?: string;
-  body: string[];
+  by: string;
+  href: string;
+  note: string;
+  credits?: string[];
 };
 
-export const posts: Post[] = [
-  {
-    slug: "llms-are-bad-at-reconciliation",
-    title: "LLMs are bad at reconciliation — and that's fine",
-    description:
-      "Why deterministic matching should carry the load in financial automation, and where a language model actually earns its place.",
-    date: "2026-07-14",
-    readingTime: "7 min",
-    tags: ["Reconciliation", "Architecture", "Finance"],
-    body: [
-      "The fastest way to lose trust in an AI finance project is to point a language model at a bank statement and ask it to balance the books. Models are probabilistic; reconciliation is not. The numbers either tie or they don't.",
-      "The pattern that works is boring: run deterministic matching first — exact reference, amount plus date window, fuzzy vendor name with a tight threshold. In most books of business that clears the large majority of lines with zero inference cost and perfect reproducibility.",
-      "What remains is the interesting tail: partial payments, netted invoices, FX drift, typo'd references. That's where a model helps, not by deciding, but by proposing. Each suggestion should arrive with the evidence that produced it and a confidence score, and land in a review queue where a human confirms in one click.",
-      "Two rules keep this honest. First, never let the model mutate a ledger directly. Second, log the proposal, the evidence and the human decision — that log is both your audit trail and your evaluation set for the next iteration.",
-    ],
-  },
-  {
-    slug: "human-in-the-loop-that-scales",
-    title: "Designing human-in-the-loop that actually scales",
-    description:
-      "Review queues, confidence thresholds and escalation paths that reduce work instead of adding a second job.",
-    date: "2026-06-02",
-    readingTime: "6 min",
-    tags: ["HITL", "Ops design", "Automation"],
-    body: [
-      "Most human-in-the-loop designs fail because they ask a person to check everything the machine did. That is not oversight, it is duplicate labour with extra latency.",
-      "Better: define per-field confidence thresholds and only surface what falls below them. A vendor name at 0.99 does not need eyes. A payment amount at 0.72 absolutely does.",
-      "Then make the review interface fast — keyboard-first, evidence rendered next to the field, one action per decision. If a reviewer spends more than a few seconds per item, the design is wrong, not the reviewer.",
-      "Finally, close the loop. Every correction becomes a labelled example. After a few weeks the threshold moves and the queue shrinks on its own.",
-    ],
-  },
-  {
-    slug: "cost-model-for-ai-workflows",
-    title: "A cost model for AI workflows before you build them",
-    description:
-      "Unit economics per document, per query and per exception — so an automation project survives its own success.",
-    date: "2026-04-21",
-    readingTime: "8 min",
-    tags: ["Unit economics", "Model routing", "Engineering"],
-    body: [
-      "Pilots die at scale for a predictable reason: nobody priced the workflow per unit. Ten thousand documents a month at an unexamined token spend is a conversation with finance you do not want to have.",
-      "Write the model down before writing code. Cost per document equals extraction tokens plus retries plus embedding plus storage plus the human minutes on exceptions. Human minutes usually dominate, which is why exception rate is the metric that matters most.",
-      "Route by difficulty. A small model handles structured, high-confidence work; the expensive model is reserved for the tail. Cache aggressively — in finance the same policy text is retrieved thousands of times.",
-      "Instrument spend per pipeline stage from day one. Without it, optimisation becomes guesswork and the first invoice spike becomes a fire drill.",
-    ],
-  },
-];
-
-export const posted = {
-  note: "Posts are cross-published to Substack, Medium and dev communities with canonical links pointing back here.",
-};
+export const communityBuilds: CommunityBuild[] = [];

@@ -1,86 +1,79 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { caseStudies, site } from "@/content/site";
+import { areas, site } from "@/content/site";
+import { getPost } from "@/content/posts";
+import { Credits, Page, headFor } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
-    const study = caseStudies.find((c) => c.slug === params.slug);
-    if (!study) throw notFound();
-    return { study };
+    const area = areas.find((a) => a.slug === params.slug);
+    if (!area) throw notFound();
+    const guide = area.guide ? getPost(area.guide) : undefined;
+    return { area, guide: guide ? { slug: guide.slug, title: guide.title } : null };
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) {
-      return {
-        meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex" }],
-      };
+      return { meta: [{ title: "Not found" }, { name: "robots", content: "noindex" }] };
     }
-    const t = `${loaderData.study.title} | ${site.name}`;
-    return {
-      meta: [
-        { title: t },
-        { name: "description", content: loaderData.study.problem },
-        { property: "og:title", content: t },
-        { property: "og:description", content: loaderData.study.problem },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: `/work/${params.slug}` },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: [{ rel: "canonical", href: `/work/${params.slug}` }],
-    };
+    return headFor({
+      title: `${loaderData.area.title} | ${site.name}`,
+      description: loaderData.area.problem,
+      path: `/work/${params.slug}`,
+      type: "article",
+    });
   },
-  component: CaseStudyPage,
+  component: AreaPage,
 });
 
-function CaseStudyPage() {
-  const { study } = Route.useLoaderData();
+function AreaPage() {
+  const { area, guide } = Route.useLoaderData();
 
   return (
-    <article className="mx-auto max-w-3xl px-5 py-20">
-      <Link to="/work" className="font-mono text-xs text-signal">
-        ← All case studies
+    <Page>
+      <Link to="/work" className="label hover:text-foreground">
+        Work / {area.area}
       </Link>
-      <p className="eyebrow mt-8">{study.client}</p>
-      <h1 className="mt-3 text-3xl font-semibold md:text-4xl">{study.title}</h1>
+      <h1 className="mt-4 text-3xl leading-tight font-semibold md:text-[2.4rem]">{area.title}</h1>
+      <p className="mt-5 text-sm text-muted-foreground">For: {area.who}</p>
 
-      <h2 className="mt-12 text-lg font-semibold">The problem</h2>
-      <p className="mt-3 text-muted-foreground">{study.problem}</p>
+      <h2 className="mt-14 text-sm font-semibold">The problem</h2>
+      <p className="mt-3 text-lg">{area.problem}</p>
 
-      <h2 className="mt-10 text-lg font-semibold">Approach</h2>
-      <ul className="mt-3 space-y-2 text-muted-foreground">
-        {study.approach.map((a) => (
-          <li key={a} className="border-l border-signal/50 pl-4">
-            {a}
+      <h2 className="mt-12 text-sm font-semibold">What I build</h2>
+      <ol className="mt-4 border-t border-border">
+        {area.build.map((step, i) => (
+          <li key={step} className="grid grid-cols-[2rem_1fr] border-b border-border py-3">
+            <span className="label pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+            <span>{step}</span>
           </li>
         ))}
-      </ul>
+      </ol>
 
-      <h2 className="mt-10 text-lg font-semibold">Result</h2>
-      <ul className="mt-3 space-y-2 text-muted-foreground">
-        {study.result.map((r) => (
-          <li key={r} className="border-l border-signal/50 pl-4">
-            {r}
-          </li>
-        ))}
-      </ul>
+      <h2 className="mt-12 text-sm font-semibold">What stays with a person</h2>
+      <p className="mt-3">{area.human}</p>
 
-      <div className="mt-10 flex flex-wrap gap-2">
-        {study.stack.map((s) => (
-          <span
-            key={s}
-            className="rounded-md bg-surface-2 px-3 py-1 font-mono text-xs text-muted-foreground"
-          >
-            {s}
-          </span>
-        ))}
+      <p className="mt-10 label">{area.stack.join(" · ")}</p>
+
+      {guide ? (
+        <p className="mt-12 border-l-2 border-signal pl-4">
+          The full guide with code:{" "}
+          <Link to="/blog/$slug" params={{ slug: guide.slug }} className="link">
+            {guide.title}
+          </Link>
+        </p>
+      ) : null}
+
+      {area.credits ? <Credits ids={area.credits} /> : null}
+
+      <div className="mt-16 border-t border-border pt-8">
+        <p className="text-lg">Want this on your own data?</p>
+        <p className="mt-2 text-muted-foreground">
+          Tell me how the work is done today and who does it.{" "}
+          <Link to="/contact" className="link">
+            Get in touch
+          </Link>
+          .
+        </p>
       </div>
-
-      <div className="hairline mt-14 pt-8">
-        <Link
-          to="/contact"
-          className="inline-block rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
-        >
-          Have a similar workflow?
-        </Link>
-      </div>
-    </article>
+    </Page>
   );
 }

@@ -1,18 +1,24 @@
-# AI Workflow Studio
+# Hakob, personal site
 
-okay so my friend needs a perosnal website. it is going to be more of a personal website of what he can do, what he has done like case studies and blog stuff tehcnical blogs. 
+Personal site of Hakob, an independent AI engineer who builds AI automation for finance:
+personal and corporate finance, trading and investing.
 
-it should be his perosnal website. the blogs will also appear in sustacka nd medum and other places, free. for ai and google ranking
+What the site is for:
 
-there will be later email colletion service
+1. A portfolio that wins freelance projects and roles: `/work` holds the four kinds of work he sells,
+   each linked to a guide with real code.
+2. Technical guides (`/blog`) that people and AI assistants can follow. Posts are cross-posted to
+   Substack and Medium with a canonical link back here.
+3. Credit for products by other people that the builds use (`credits` in `src/content/site.ts`), with
+   the disclosure shown next to every mention. There is no partnership; he is independent.
+4. `/builds`: his builds plus builds by readers (`communityBuilds`), each crediting its tools.
 
-he is doing AI automation for financial workflows
+## Editing content
 
-he is a strategic partner as he will work with bonton aui and hedgciore and robert yenookyan and sevangate
-
-lopts of link building and stuff
-
-please build something. we will add the rest. his past in not relevant we should do what he can do now.
+- Site text, work areas, credits, reader builds: `src/content/site.ts`
+- Posts: one markdown file per post in `src/content/posts/`; the file name is the URL slug.
+  Frontmatter: `title`, `description`, `date`, `tags: [A, B]`, `readingTime`, optional
+  `credits: [hedgicore]`, `canonical`, and `draft: true` to keep a post hidden.
 
 This project was built with [Lovable](https://lovable.dev).
 

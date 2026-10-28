@@ -1,36 +1,29 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { posts, posted, site } from "@/content/site";
+import { site } from "@/content/site";
+import { posts } from "@/content/posts";
+import { Page, PageTitle, headFor } from "@/components/site-chrome";
 
-const title = `Blog — AI in financial workflows | ${site.name}`;
 const description =
-  "Technical writing on AI automation for finance: reconciliation architecture, human-in-the-loop design and the unit economics of AI workflows.";
+  "Step-by-step guides to AI automation in finance, with working code: bank data, invoices, market data, news and Telegram bots.";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/blog" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/blog" }],
+    ...headFor({ title: `Writing | ${site.name}`, description, path: "/blog" }),
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Blog",
-          name: `${site.name} — Technical notes`,
+          name: `${site.name}, writing`,
           description,
+          author: { "@type": "Person", name: site.name },
           blogPost: posts.map((p) => ({
             "@type": "BlogPosting",
             headline: p.title,
             datePublished: p.date,
             description: p.description,
-            url: `/blog/${p.slug}`,
+            url: `${site.url}/blog/${p.slug}`,
           })),
         }),
       },
@@ -41,34 +34,32 @@ export const Route = createFileRoute("/blog/")({
 
 function BlogIndex() {
   return (
-    <div className="mx-auto max-w-4xl px-5 py-20">
-      <p className="eyebrow">Blog</p>
-      <h1 className="mt-4 text-4xl font-semibold md:text-5xl">Technical notes</h1>
-      <p className="mt-5 max-w-2xl text-muted-foreground">{posted.note}</p>
-
-      <div className="mt-14 divide-y divide-border border-y border-border">
+    <Page>
+      <PageTitle
+        title="Writing"
+        intro="Guides to what I build, with the code. Copy it, run it, change it. The same posts go out on Substack and Medium with a link back here."
+      />
+      <ul className="mt-14 border-t border-border">
         {posts.map((p) => (
-          <Link
-            key={p.slug}
-            to="/blog/$slug"
-            params={{ slug: p.slug }}
-            className="block py-7 transition-colors hover:bg-surface"
-          >
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">
-              <span>{p.date}</span>
-              <span>·</span>
-              <span>{p.readingTime}</span>
-              {p.tags.map((t) => (
-                <span key={t} className="rounded bg-surface-2 px-2 py-0.5">
-                  {t}
+          <li key={p.slug} className="border-b border-border">
+            <Link
+              to="/blog/$slug"
+              params={{ slug: p.slug }}
+              className="group grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:gap-6"
+            >
+              <span className="label pt-1">{p.date}</span>
+              <span>
+                <span className="text-lg font-medium group-hover:text-signal">{p.title}</span>
+                <span className="mt-2 block text-muted-foreground">{p.description}</span>
+                <span className="mt-3 block label">
+                  {p.tags.join(" · ")}
+                  {p.readingTime ? ` · ${p.readingTime}` : ""}
                 </span>
-              ))}
-            </div>
-            <h2 className="mt-3 text-xl font-semibold">{p.title}</h2>
-            <p className="mt-2 max-w-2xl text-muted-foreground">{p.description}</p>
-          </Link>
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </Page>
   );
 }

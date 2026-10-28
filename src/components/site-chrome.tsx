@@ -1,30 +1,28 @@
 import { Link } from "@tanstack/react-router";
-import { site } from "@/content/site";
+import { site, creditList } from "@/content/site";
 
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/services", label: "Services" },
-  { to: "/work", label: "Case studies" },
-  { to: "/blog", label: "Blog" },
-  { to: "/contact", label: "Contact" },
+  { to: "/work", label: "Work" },
+  { to: "/blog", label: "Writing" },
+  { to: "/builds", label: "Builds" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Hire me" },
 ] as const;
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-        <Link to="/" className="group flex items-center gap-2.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-signal" />
-          <span className="font-display text-sm font-semibold tracking-tight">{site.name}</span>
+    <header className="border-b border-border">
+      <div className="mx-auto flex max-w-3xl flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-5 py-5">
+        <Link to="/" className="text-[0.95rem] font-semibold tracking-tight">
+          {site.name}
         </Link>
-        <nav className="flex items-center gap-1 overflow-x-auto text-sm">
+        <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              activeOptions={{ exact: item.to === "/" }}
-              className="rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              activeProps={{ className: "bg-secondary text-foreground" }}
+              className="text-muted-foreground transition-colors hover:text-foreground"
+              activeProps={{ className: "text-foreground" }}
             >
               {item.label}
             </Link>
@@ -37,69 +35,98 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
-        <div>
-          <p className="font-display text-base font-semibold">{site.name}</p>
-          <p className="mt-2 text-sm text-muted-foreground">{site.role}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{site.location}</p>
-        </div>
-        <div>
-          <p className="eyebrow">Navigate</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            {nav.map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} className="text-muted-foreground hover:text-foreground">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="eyebrow">Elsewhere</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            {site.socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  rel="me noopener"
-                  target="_blank"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} {site.name}. Built for clarity, not decoration.
-        </div>
+    <footer className="mt-28 border-t border-border">
+      <div className="mx-auto flex max-w-3xl flex-col gap-4 px-5 py-10 text-sm text-muted-foreground sm:flex-row sm:justify-between">
+        <p>
+          {site.name} · {site.location} ·{" "}
+          <a href={`mailto:${site.email}`} className="link">
+            {site.email}
+          </a>
+        </p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          {site.socials.map((s) => (
+            <li key={s.label}>
+              <a href={s.href} rel="me noopener" target="_blank" className="hover:text-foreground">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
 }
 
+export function Page({ children }: { children: React.ReactNode }) {
+  return <div className="mx-auto max-w-3xl px-5 pt-16 md:pt-24">{children}</div>;
+}
+
+export function PageTitle({ title, intro }: { title: string; intro?: string }) {
+  return (
+    <>
+      <h1 className="text-3xl leading-tight font-semibold md:text-[2.5rem]">{title}</h1>
+      {intro ? <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{intro}</p> : null}
+    </>
+  );
+}
+
 export function Section({
-  eyebrow,
   title,
-  intro,
   children,
+  more,
 }: {
-  eyebrow?: string;
-  title?: string;
-  intro?: string;
-  children?: React.ReactNode;
+  title: string;
+  children: React.ReactNode;
+  more?: React.ReactNode;
 }) {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-16">
-      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-      {title ? <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{title}</h2> : null}
-      {intro ? <p className="mt-4 max-w-2xl text-muted-foreground">{intro}</p> : null}
+    <section className="mt-20">
+      <div className="flex items-baseline justify-between border-b border-border pb-3">
+        <h2 className="text-sm font-semibold">{title}</h2>
+        {more ? <div className="text-sm text-muted-foreground">{more}</div> : null}
+      </div>
       {children}
     </section>
   );
+}
+
+/** Credit and disclosure for products by other people that a build uses. */
+export function Credits({ ids }: { ids: string[] }) {
+  const list = creditList(ids);
+  if (list.length === 0) return null;
+  return (
+    <aside className="mt-14 rounded border border-border bg-surface p-5 text-sm">
+      <p className="label">Built with</p>
+      <ul className="mt-3 space-y-3">
+        {list.map((c) => (
+          <li key={c.id}>
+            <a href={c.href} className="link font-semibold" target="_blank" rel="noopener">
+              {c.name}
+            </a>{" "}
+            by{" "}
+            <a href={c.byHref} className="link" target="_blank" rel="noopener">
+              {c.by}
+            </a>
+            . {c.what}
+            <span className="mt-1 block text-muted-foreground">{c.disclosure}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
+export function headFor(opts: { title: string; description: string; path: string; type?: string }) {
+  const url = `${site.url}${opts.path}`;
+  return {
+    meta: [
+      { title: opts.title },
+      { name: "description", content: opts.description },
+      { property: "og:title", content: opts.title },
+      { property: "og:description", content: opts.description },
+      { property: "og:type", content: opts.type ?? "website" },
+      { property: "og:url", content: url },
+    ],
+    links: [{ rel: "canonical", href: url }],
+  };
 }
