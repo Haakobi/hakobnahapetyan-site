@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { site, creditList } from "@/content/site";
+import { site } from "@/content/site";
 import type { Post } from "@/content/posts";
 
 const nav = [
@@ -144,31 +144,6 @@ export function ContactBand() {
         </Link>
       </div>
     </section>
-  );
-}
-
-/** Credit for products by other people that a post's build uses. */
-export function Credits({ ids }: { ids: string[] }) {
-  const list = creditList(ids);
-  if (list.length === 0) return null;
-  return (
-    <aside className="mt-14 rounded-2xl bg-accent p-6 text-[0.95rem]">
-      <p className="text-sm font-semibold text-accent-foreground">Built with</p>
-      <ul className="mt-2 space-y-3">
-        {list.map((c) => (
-          <li key={c.id}>
-            <a href={c.href} className="link font-semibold" target="_blank" rel="noopener">
-              {c.name}
-            </a>
-            , built by{" "}
-            <a href={c.byHref} className="link" target="_blank" rel="noopener">
-              {c.by}
-            </a>
-            . {c.what} {c.note}
-          </li>
-        ))}
-      </ul>
-    </aside>
   );
 }
 

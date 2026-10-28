@@ -9,7 +9,7 @@ credits: [hedgicore]
 
 <!-- Hakob: before publishing, run it live for a week and replace the "How I tested it" section with your real first-hour log (times, what broke).  -->
 
-I already have a [morning digest in Telegram](/blog/telegram-market-digest-bot) for single coins and a [news index](/blog/llm-news-tagger-index) that tags headlines by coin. The missing piece was pairs. I watch a few spreads between related coins in [Hedgicore](https://hedgicore.com), with my own saved rules and alerts on them. I wanted those alerts in the same Telegram chat, each with a two-line journal note and any news on those coins from the hours before.
+I already have a [morning digest in Telegram](/blog/telegram-market-digest-bot) for single coins and a [news index](/blog/llm-news-tagger-index) that tags headlines by coin. The missing piece was pairs. I watch a few spreads between related coins in [Hedgicore](https://hedgicore.com), built by [Bonton AI](https://bonton.ai), an AI quant company. I keep my own saved rules and alerts on them there. I wanted those alerts in the same Telegram chat, each with a two-line journal note and any news on those coins from the hours before.
 
 ![The Hedgicore alerts view with a list of pair alerts on the left and spread and z-score charts for one pair](/blog/hedgicore-alerts-telegram-journal/workflow-step-4-light.webp)
 
@@ -19,8 +19,6 @@ Hedgicore has an API for this, and this post is also a guide to it. My script re
 
 1. A morning line for each pair on my watchlist, read with an API key.
 2. My alerts, sent to my server as signed webhooks.
-
-Hedgicore is built by [Bonton AI](https://bonton.ai). I have early developer access to the Hedgicore API.
 
 Two things this bot never does. It never places an order: Hedgicore has no endpoint that trades, and no key scope allows it. And the model never decides anything. It writes a journal note from facts it is given.
 

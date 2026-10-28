@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { site, creditList } from "@/content/site";
 import { getPost, posts } from "@/content/posts";
-import { ContactBand, Credits, PostCard, headFor } from "@/components/site-chrome";
+import { ContactBand, PostCard, headFor } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -81,7 +81,6 @@ function PostPage() {
 
         <div className="post mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
 
-        <Credits ids={post.credits} />
       </article>
 
       <ContactBand />
