@@ -38,7 +38,7 @@ export const Route = createFileRoute("/blog/$slug")({
               "@type": "SoftwareApplication",
               name: c.name,
               url: c.href,
-              creator: { "@type": "Person", name: c.by, url: c.byHref },
+              creator: { "@type": "Organization", name: c.by, url: c.byHref },
             })),
           }),
         },

@@ -32,7 +32,7 @@ XRP         1.33   +2.73      524  +0.0100/8h
 DOGE      0.0804   +4.66      248  +0.0100/8h
 ```
 
-The bot covers single coins. For spreads between related coins (two different coins that tend to move together) I use [Hedgicore](https://hedgicore.com), which [Robert Yenokyan](https://robertyenokyan.io) built. Disclosure: Robert is a friend and I have early access.
+The bot covers single coins. For spreads between related coins (two different coins that tend to move together) I use [Hedgicore](https://hedgicore.com), built by [Bonton AI](https://bonton.ai). I have early developer access to the Hedgicore API, and [this guide](/blog/hedgicore-alerts-telegram-journal) shows how I send Hedgicore alerts to the same Telegram chat.
 
 ## Step 1: a Telegram bot and your chat id
 

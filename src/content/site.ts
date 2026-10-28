@@ -68,8 +68,8 @@ export const credits: Record<string, Credit> = {
     name: "Hedgicore",
     href: "https://hedgicore.com",
     what: "Finds and tests spreads between related crypto assets, starting with perpetual futures.",
-    by: "Robert Yenokyan",
-    byHref: "https://robertyenokyan.io",
+    by: "Bonton AI",
+    byHref: "https://bonton.ai",
     note: "I have early developer access to the Hedgicore API.",
   },
 };

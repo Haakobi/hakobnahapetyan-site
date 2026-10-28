@@ -16,7 +16,7 @@ Hedgicore has an API for this. My script reads two things from it and receives o
 1. A morning line for each pair on my watchlist, read with an API key.
 2. My alerts, sent to my server as signed webhooks.
 
-Disclosure: Hedgicore is made by Robert Yenokyan. Robert is a friend and I have early access. Nobody paid for this post.
+Hedgicore is built by [Bonton AI](https://bonton.ai). I have early developer access to the Hedgicore API.
 
 Two things this bot never does. It never places an order: Hedgicore has no endpoint that trades, and no key scope allows it. And the model never decides anything. It writes a journal note from facts it is given.
 
