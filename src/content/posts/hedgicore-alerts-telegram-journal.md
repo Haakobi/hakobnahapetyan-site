@@ -1,28 +1,67 @@
 ---
 title: An alert bot is only as good as its signature check
 description: Hedgicore alerts from my own saved rule, sent to Telegram with a short journal note and the news from the hours before, in one Python file.
-date: 2027-01-12
+date: 2026-10-29
 tags: [Hedgicore, Telegram, Webhooks, Trading]
 readingTime: 10 min
 credits: [hedgicore]
 ---
 
-<!-- Hakob: before publishing, run it live for a week and replace the "How I tested it" section with your real first-hour log (times, what broke). Move this file to src/content/posts/ only after that. -->
+<!-- Hakob: before publishing, run it live for a week and replace the "How I tested it" section with your real first-hour log (times, what broke).  -->
 
 I already have a [morning digest in Telegram](/blog/telegram-market-digest-bot) for single coins and a [news index](/blog/llm-news-tagger-index) that tags headlines by coin. The missing piece was pairs. I watch a few spreads between related coins in [Hedgicore](https://hedgicore.com), with my own saved rules and alerts on them. I wanted those alerts in the same Telegram chat, each with a two-line journal note and any news on those coins from the hours before.
 
-Hedgicore has an API for this. My script reads two things from it and receives one:
+![The Hedgicore alerts view with a list of pair alerts on the left and spread and z-score charts for one pair](/blog/hedgicore-alerts-telegram-journal/workflow-step-4-light.webp)
+
+*Hedgicore app, from hedgicore.com.*
+
+Hedgicore has an API for this, and this post is also a guide to it. My script reads two things from it and receives one:
 
 1. A morning line for each pair on my watchlist, read with an API key.
 2. My alerts, sent to my server as signed webhooks.
 
-Disclosure: Hedgicore is made by Robert Yenokyan. Robert is a friend and I have early access. Nobody paid for this post.
+Hedgicore is built by [Robert Yenokyan](https://robertyenokyan.io). I have early developer access to the Hedgicore API.
 
 Two things this bot never does. It never places an order: Hedgicore has no endpoint that trades, and no key scope allows it. And the model never decides anything. It writes a journal note from facts it is given.
 
+![Flow in six steps: Hedgicore rule fires, signed webhook, receiver checks, repeat check, journal note and Telegram](/blog/hedgicore-alerts-telegram-journal/alert-flow.webp)
+
+*The path of one alert. Nothing after step 1 places an order.*
+
+## What the Hedgicore API gives you
+
+The API gives your own scripts what the app shows you. Every request is a plain HTTPS call to `https://api.hedgicore.com/api/v1/...` with an API key. Answers are JSON, times are epoch milliseconds in UTC and the data changes when a bar closes, never inside a bar. Timeframes are `1m`, `5m`, `15m` and `1h`, on Binance USDT perpetual futures.
+
+| What you get | Endpoint | Key scope |
+|---|---|---|
+| The pairs screener, ranked, with tags | `GET /screener` | `read:market` |
+| The coins in the universe | `GET /universe` | `read:market` |
+| One pair: score, last z-score, data quality | `GET /pairs/{a}/{b}/summary` | `read:market` |
+| One pair over time: spread and z-score per closed bar | `GET /pairs/{a}/{b}/series` | `read:market` |
+| The same, live, as server-sent events | `GET /pairs/{a}/{b}/stream` | `read:market` |
+| Price bars for one coin | `GET /bars/{symbol}` | `read:market` |
+| A backtest of the z-score bands rule, with your fee | `POST /backtest` | `run:backtest` |
+| Your saved strategies and their versions | `GET` and `POST /strategies` | `read:strategies`, `write:strategies` |
+| Your alerts, as a list or a live stream | `GET /alerts`, `GET /alerts/stream` | `read:alerts` |
+| Your alerts pushed to your server | signed webhook `POST` | set up in the app |
+
+The full reference is an OpenAPI document at `GET /api/v1/openapi.json`, so you can generate a client in any language.
+
+Three things the API does not do, by design. It never places, changes or cancels an order: no scope allows it. A key cannot change account settings, billing, keys or webhooks; those need you signed in to the app. And the backtest results are modelled, with no real fills.
+
+![The Hedgicore backtest view with strategy rules on the left and spread and z-score charts for one pair](/blog/hedgicore-alerts-telegram-journal/workflow-step-2-light.webp)
+
+*Hedgicore app, from hedgicore.com.*
+
+## How to get access
+
+The API is in early developer access, which is how I have it. When it opens, every Hedgicore account creates its own keys in the app under Settings, API keys. The Free plan can read market data, strategies and alerts. Pro and above can also save strategies and run backtests. Webhooks need Pro+ or above. Rate limits start at 60 requests a minute per key on Free.
+
+To ask for early developer access now, write to [info@hedgicore.com](mailto:info@hedgicore.com) and say what you want to build.
+
 ## What you need
 
-- A Hedgicore account and an API key. Reading works on every plan. Webhooks need the Pro+ plan or higher.
+- A Hedgicore account and an API key (see above). This bot uses webhooks, so it needs Pro+ or above.
 - A Telegram bot token and a chat id. The [digest post](/blog/telegram-market-digest-bot) shows how to get both in two minutes.
 - Optional: an Anthropic API key for the journal note, and the `news.db` file from the [news index post](/blog/llm-news-tagger-index). Without them you still get the alerts.
 - Python 3.10 or newer, `requests` and `anthropic`.
@@ -182,6 +221,10 @@ def alert_text(a):
     return "\n".join(lines)
 ```
 
+![A Telegram message: BTCUSDT and ETHUSDT 1h enter short at the 09:00 UTC close, z crossed above the entry band, buy BTCUSDT sell ETHUSDT, then a journal line](/blog/hedgicore-alerts-telegram-journal/alert-message.webp)
+
+*An example alert, built by alert_text from the test alert. The journal line is the test placeholder, not model output.*
+
 ### The news before the alert, and a bug my test caught
 
 The journal note gets the alert and up to five headlines tagged with either coin in the six hours before the bar closed. The headlines come from the news index, which already stores a coin tag per story.
@@ -292,6 +335,10 @@ The Hedgicore app shows every delivery and what your endpoint answered, which is
 - The receiver over real HTTP: `204` for a signed delivery, `204` and no second job for the repeat, `401` for a bad signature.
 - The headline window: the headline before the close is in, the one after it is out.
 - With a fake model client: the model sees the alert and the headline, the Telegram text is built and the journal is stored. With a model client that raises, the alert still goes out.
+
+![Terminal running test_alert_desk.py, with 13 PASS lines appearing one by one and 13 checks passed at the end](/blog/hedgicore-alerts-telegram-journal/test-run.gif)
+
+*Real run of test_alert_desk.py on 2026-10-28 at 10:43 UTC. The line journal skipped: down is printed during the last check.*
 
 ## What the data can and cannot tell you
 

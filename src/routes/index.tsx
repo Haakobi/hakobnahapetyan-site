@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { site, about, areas, credits } from "@/content/site";
-import { posts } from "@/content/posts";
-import { Page, Section, headFor } from "@/components/site-chrome";
+import { site, about, clients } from "@/content/site";
+import { posts, getPost } from "@/content/posts";
+import { ContactBand, Page, PostCard, SectionTitle, headFor } from "@/components/site-chrome";
 
 const title = `${site.name}, AI automation for finance`;
 
@@ -37,95 +37,88 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const latest = posts.slice(0, 5);
-  const used = Object.values(credits);
+  const hero = getPost("telegram-market-digest-bot")
+    ? "/blog/telegram-market-digest-bot/digest-message.webp"
+    : undefined;
 
   return (
-    <Page>
-      <h1 className="max-w-2xl text-3xl leading-[1.2] font-semibold md:text-[2.6rem]">
-        {site.tagline}
-      </h1>
-      <p className="mt-6 max-w-xl text-lg text-muted-foreground">{about.short}</p>
-      <p className="mt-6 text-sm">
-        <Link to="/contact" className="link">
-          Open to projects and roles
-        </Link>
-        <span className="text-muted-foreground"> · {site.location}</span>
-      </p>
-
-      <Section
-        title="What I build"
-        more={
-          <Link to="/work" className="hover:text-foreground">
-            All work
-          </Link>
-        }
-      >
-        <ul>
-          {areas.map((a) => (
-            <li key={a.slug} className="border-b border-border">
-              <Link
-                to="/work/$slug"
-                params={{ slug: a.slug }}
-                className="group grid gap-1 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6"
-              >
-                <span className="label pt-1">{a.area}</span>
-                <span>
-                  <span className="font-medium group-hover:text-signal">{a.title}</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{a.problem}</span>
-                </span>
+    <>
+      <Page>
+        <section className="grid items-center gap-12 md:grid-cols-[1.1fr_1fr]">
+          <div>
+            <span className="chip">{site.role}</span>
+            <h1 className="mt-5 text-[2.6rem] leading-[1.04] font-semibold md:text-[3.6rem]">
+              {site.headline}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-muted-foreground md:text-xl">{site.tagline}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/work" className="btn">
+                What I build
               </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
+              <Link to="/blog" className="btn-ghost">
+                Read the guides
+              </Link>
+            </div>
+          </div>
+          {hero ? (
+            <div className="rounded-3xl bg-surface p-4 md:p-6">
+              <img
+                src={hero}
+                alt="A market digest message in Telegram, sent by a bot"
+                className="w-full rounded-2xl border border-border bg-background"
+              />
+            </div>
+          ) : null}
+        </section>
 
-      {latest.length > 0 ? (
-        <Section
-          title="Writing"
-          more={
-            <Link to="/blog" className="hover:text-foreground">
-              All posts
-            </Link>
-          }
-        >
-          <ul>
-            {latest.map((p) => (
-              <li key={p.slug} className="border-b border-border">
-                <Link
-                  to="/blog/$slug"
-                  params={{ slug: p.slug }}
-                  className="group grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
-                >
-                  <span className="label pt-1">{p.date}</span>
-                  <span className="group-hover:text-signal">{p.title}</span>
-                </Link>
-              </li>
+        <section className="mt-28">
+          <SectionTitle
+            title="Who I work with"
+            intro="Four kinds of teams, one kind of problem: money work that takes hours and should take minutes."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {clients.map((c) => (
+              <Link
+                key={c.id}
+                to="/work"
+                hash={c.id}
+                className="group rounded-2xl bg-surface p-6 transition-colors hover:bg-accent"
+              >
+                <h3 className="text-xl font-semibold group-hover:text-accent-foreground">{c.who}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{c.examples}</p>
+                <ul className="mt-5 space-y-2 text-[0.95rem]">
+                  {c.build.slice(0, 3).map((b) => (
+                    <li key={b} className="flex gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </Link>
             ))}
-          </ul>
-        </Section>
-      ) : null}
+          </div>
+        </section>
 
-      <Section title="Tools I build on">
-        <p className="mt-5 max-w-2xl text-muted-foreground">
-          Some builds use products made by other people. Each one is credited where it is used, with
-          how I know the maker.
-        </p>
-        <ul className="mt-4">
-          {used.map((c) => (
-            <li key={c.id} className="border-b border-border py-4 text-sm">
-              <a href={c.href} target="_blank" rel="noopener" className="link font-medium">
-                {c.name}
-              </a>{" "}
-              by{" "}
-              <a href={c.byHref} target="_blank" rel="noopener" className="link">
-                {c.by}
-              </a>
-              <span className="text-muted-foreground">. {c.what}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-    </Page>
+        {posts.length > 0 ? (
+          <section className="mt-28">
+            <div className="flex items-end justify-between gap-4">
+              <SectionTitle
+                title="From the blog"
+                intro="Step-by-step guides to what I build, with code you can run."
+              />
+              <Link to="/blog" className="link shrink-0 text-sm font-medium">
+                All posts
+              </Link>
+            </div>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {posts.slice(0, 3).map((p) => (
+                <PostCard key={p.slug} post={p} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </Page>
+      <ContactBand />
+    </>
   );
 }

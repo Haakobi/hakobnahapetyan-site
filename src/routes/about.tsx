@@ -1,6 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { site, about, credits } from "@/content/site";
-import { Page, PageTitle, Section, headFor } from "@/components/site-chrome";
+import { createFileRoute } from "@tanstack/react-router";
+import { site, about } from "@/content/site";
+import { ContactBand, Page, PageTitle, SectionTitle, headFor } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -28,37 +28,32 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   return (
-    <Page>
-      <PageTitle title="About" />
-      <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed">
-        {about.long.map((p) => (
-          <p key={p.slice(0, 24)}>{p}</p>
-        ))}
-      </div>
-
-      <Section title="Disclosures">
-        <ul>
-          {Object.values(credits).map((c) => (
-            <li key={c.id} className="border-b border-border py-4 text-muted-foreground">
-              Some of my builds use{" "}
-              <a href={c.href} target="_blank" rel="noopener" className="link">
-                {c.name}
-              </a>
-              , made by{" "}
-              <a href={c.byHref} target="_blank" rel="noopener" className="link">
-                {c.by}
-              </a>
-              . {c.disclosure} I am not paid to write about it.
-            </li>
+    <>
+      <Page>
+        <PageTitle title={`I'm ${site.name}.`} intro={about.short} />
+        <div className="mt-10 max-w-3xl space-y-5 text-lg leading-relaxed">
+          {about.long.map((p) => (
+            <p key={p.slice(0, 24)}>{p}</p>
           ))}
-        </ul>
-      </Section>
+        </div>
 
-      <p className="mt-14">
-        <Link to="/contact" className="link">
-          Work with me
-        </Link>
-      </p>
-    </Page>
+        <section className="mt-24">
+          <SectionTitle
+            title="How I build"
+            intro="The same four rules on every project, whether it is a ledger or a price feed."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {about.principles.map((p, i) => (
+              <div key={p.title} className="rounded-2xl bg-surface p-6">
+                <span className="font-display text-3xl font-semibold text-primary">{i + 1}</span>
+                <h3 className="mt-3 text-lg font-semibold">{p.title}</h3>
+                <p className="mt-1 text-muted-foreground">{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </Page>
+      <ContactBand />
+    </>
   );
 }

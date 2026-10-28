@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { site, creditList } from "@/content/site";
 import { getPost, posts } from "@/content/posts";
-import { Credits, headFor } from "@/components/site-chrome";
+import { ContactBand, Credits, PostCard, headFor } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -50,58 +50,52 @@ export const Route = createFileRoute("/blog/$slug")({
 
 function PostPage() {
   const { post } = Route.useLoaderData();
-  const others = posts.filter((p) => p.slug !== post.slug).slice(0, 4);
+  const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <article className="mx-auto max-w-[44rem] px-5 pt-16 md:pt-24">
-      <Link to="/blog" className="label hover:text-foreground">
-        Writing
-      </Link>
-      {post.draft ? (
-        <p className="mt-4 rounded border border-signal px-3 py-2 text-sm text-signal">
-          Draft. Visible only on the local dev server.
+    <>
+      <article className="mx-auto max-w-[46rem] px-5 pt-14 md:pt-20">
+        <Link to="/blog" className="text-sm font-medium text-muted-foreground hover:text-foreground">
+          ← Blog
+        </Link>
+        {post.draft ? (
+          <p className="mt-4 rounded-lg bg-accent px-3 py-2 text-sm text-accent-foreground">
+            Draft. Visible only on the local dev server.
+          </p>
+        ) : null}
+        <div className="mt-6 flex flex-wrap gap-1.5">
+          {post.tags.map((t) => (
+            <span key={t} className="chip">
+              {t}
+            </span>
+          ))}
+        </div>
+        <h1 className="mt-4 text-[2.1rem] leading-[1.12] font-semibold md:text-[2.8rem]">
+          {post.title}
+        </h1>
+        <p className="mt-5 text-lg text-muted-foreground md:text-xl">{post.description}</p>
+        <p className="mt-6 text-sm text-muted-foreground">
+          {site.name} · {post.date}
+          {post.readingTime ? ` · ${post.readingTime}` : ""}
         </p>
-      ) : null}
-      <h1 className="mt-4 text-3xl leading-tight font-semibold md:text-[2.4rem]">{post.title}</h1>
-      <p className="mt-5 text-lg text-muted-foreground">{post.description}</p>
-      <p className="mt-6 label">
-        {post.date}
-        {post.readingTime ? ` · ${post.readingTime}` : ""} · {post.tags.join(" · ")}
-      </p>
 
-      <div className="post mt-12" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div className="post mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
 
-      <Credits ids={post.credits} />
+        <Credits ids={post.credits} />
+      </article>
 
-      <div className="mt-16 border-t border-border pt-8">
-        <p className="text-lg">Want this built on your data?</p>
-        <p className="mt-2 text-muted-foreground">
-          I build these for finance teams, traders and founders.{" "}
-          <Link to="/contact" className="link">
-            Get in touch
-          </Link>
-          .
-        </p>
-      </div>
+      <ContactBand />
 
       {others.length > 0 ? (
-        <div className="mt-16">
-          <p className="text-sm font-semibold">More writing</p>
-          <ul className="mt-3 border-t border-border">
+        <section className="mx-auto mt-24 max-w-6xl px-5">
+          <h2 className="text-2xl font-semibold">More from the blog</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             {others.map((p) => (
-              <li key={p.slug} className="border-b border-border py-3">
-                <Link
-                  to="/blog/$slug"
-                  params={{ slug: p.slug }}
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  {p.title}
-                </Link>
-              </li>
+              <PostCard key={p.slug} post={p} />
             ))}
-          </ul>
-        </div>
+          </div>
+        </section>
       ) : null}
-    </article>
+    </>
   );
 }

@@ -28,6 +28,8 @@ export type Post = {
   canonical: string | undefined;
   draft: boolean;
   html: string;
+  /** First image in the post, used as its card picture. */
+  cover: string | undefined;
 };
 
 const published = import.meta.glob("./posts/*.md", {
@@ -73,6 +75,7 @@ function parse(slug: string, source: string): Post {
     const v = meta.get(k);
     return Array.isArray(v) ? v : [];
   };
+  const html = marked.parse(body, { async: false }) as string;
   return {
     slug,
     title: text("title", slug),
@@ -83,7 +86,8 @@ function parse(slug: string, source: string): Post {
     credits: list("credits"),
     canonical: text("canonical") || undefined,
     draft: false,
-    html: marked.parse(body, { async: false }) as string,
+    html,
+    cover: html.match(/<img[^>]+src="([^"]+)"/)?.[1],
   };
 }
 

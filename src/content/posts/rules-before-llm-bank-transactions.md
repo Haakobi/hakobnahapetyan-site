@@ -201,6 +201,10 @@ Add `import re`, `from types import SimpleNamespace` and a `GUESSES` dict above 
 
 `review.csv` has one row per merchant and an empty `correct_category` column. You fill it in and run `learn`. A merchant you correct once never reaches the model again.
 
+![The review list from the first run: five merchants with row count, direction, typical amount, model guess, confidence and an empty column for the correct category](/blog/rules-before-llm-bank-transactions/review-list.webp)
+
+*review.csv from the first run, as a reviewer opens it. The model guesses and confidences come from the stub client and are an example of the format.*
+
 ```python
 # ---------- 4. corrections become rules ----------
 def learn(review_path, rules_path):
@@ -312,6 +316,10 @@ unique merchants sent to model: 7, to review: 0
 ```
 
 Rules now covered 734 rows (89.7%) and only 7 merchants went to the model. Those 7 were accepted in the first run, so a sensible next step is saving spot-checked answers as rules.
+
+![Two bars of 818 rows. First run: 661 by regex, 84 by the model and 73 to review. Second run: 661 by regex, 73 by the merchant map and 84 by the model](/blog/rules-before-llm-bank-transactions/rules-vs-model.webp)
+
+*Both runs on the synthetic export. The row counts are real pipeline output. The split between model and review depends on the stub answers.*
 
 The first run also found these recurring payments:
 

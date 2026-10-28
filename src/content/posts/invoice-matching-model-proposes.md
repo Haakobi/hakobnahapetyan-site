@@ -38,6 +38,10 @@ All numbers here come from synthetic data I generated with a seeded script: 190 
 
 Each stage sees only what earlier stages left and refuses to match when more than one answer fits. Ambiguity moves down the line and never reaches the ledger.
 
+![Bars for each stage: reference clears 95 of 172, amount and date 27 of 77, fuzzy name 12 of 50, partial and group 27 of 38, and the model posts none and queues 11](/blog/invoice-matching-model-proposes/stages.webp)
+
+*Counts from the run on the synthetic data. Each bar is the lines a stage saw, split into what it cleared and what it left.*
+
 ## The rules, in full
 
 ```python
@@ -257,6 +261,10 @@ proposal: INV-10049  (0.80)  Reference names this invoice; payer name differs.
 - One action per item: `a` accepts, `r` rejects, a number picks another candidate.
 - Evidence sits in columns. The model's reason is one line underneath, because it is the least checked thing on screen.
 - Nothing posts from the queue. `decide` logs the decision and returns the ids to post. Recheck they are still open: two queued Northwind lines here point at one invoice.
+
+![A review queue item for bank line B0110: six candidate invoices with evidence columns, a proposed group of three invoices and buttons to accept, reject or pick another](/blog/invoice-matching-model-proposes/queue-item.webp)
+
+*Another queued line from the run, B0110, a payment for three Acme invoices. Candidates and evidence come from code. The proposal and its reason come from the stub client and are an example of the format.*
 
 ```python
 def decide(item, action, reviewer, log_path="audit.jsonl"):

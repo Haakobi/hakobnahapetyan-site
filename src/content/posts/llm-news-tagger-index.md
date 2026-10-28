@@ -10,6 +10,10 @@ Each morning I want a short count: which assets were in the news yesterday, how 
 
 The build: six RSS feeds, a dedupe step, one LLM call per 25 headlines with structured output, SQLite and a daily query. Then a script to check the tagger against your own labels.
 
+![Pipeline in six steps: RSS feeds, dedupe, tagger, SQLite, daily index and Telegram](/blog/llm-news-tagger-index/pipeline.webp)
+
+*The whole pipeline. Only step 3 calls a model.*
+
 ## Feeds and the fixed label list
 
 I tested twelve public feeds on 2026-10-28 and kept six that returned items. One fetch of all six gave 150 headlines in about one second.
@@ -49,6 +53,10 @@ TONES = ["negative", "neutral", "positive"]
 ```
 
 The model picks `event_type` from these 16 values and `tone` from three, never free text. You cannot count free text: "regulatory action" one day and "SEC enforcement" the next split one kind of event into two rows. And you cannot check it, because agreement with a person only means something when both pick from the same list. With a JSON schema `enum` the API enforces the list. `opinion` and `other` give the model an honest place for headlines that fit nothing else.
+
+![The fixed label lists: 16 event types, 3 tones and the asset field](/blog/llm-news-tagger-index/label-list.webp)
+
+*The labels the model can choose from. The API refuses anything outside these lists.*
 
 ## Fetch
 
@@ -134,6 +142,10 @@ def assign_stories(items, threshold=0.6, window_h=48):
 ```
 
 On the 2026-10-28 run this turned 150 headlines into 142 stories. Six stories appeared in more than one feed. I read each group and all six were real matches. It also missed one: two Datavault AI headlines stayed apart because they share too few exact words. A missed merge costs one extra row. A wrong merge hides a story. So the threshold stays strict.
+
+![Seven groups of headlines from different outlets that the dedupe step merged into one story each](/blog/llm-news-tagger-index/dedupe-groups.webp)
+
+*Real dedupe output from a second run on 2026-10-28 at 10:43 UTC, an hour after the run above. The feeds had moved on, so this run found seven groups in 141 stories.*
 
 ## The schema
 

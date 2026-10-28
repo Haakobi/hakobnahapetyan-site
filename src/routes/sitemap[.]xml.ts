@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { areas, site } from "@/content/site";
+import { site } from "@/content/site";
 import { posts } from "@/content/posts";
 
 const BASE_URL = site.url;
@@ -18,15 +18,9 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/work", changefreq: "monthly", priority: "0.9" },
-          { path: "/builds", changefreq: "weekly", priority: "0.7" },
           { path: "/about", changefreq: "yearly", priority: "0.6" },
           { path: "/blog", changefreq: "weekly", priority: "0.8" },
           { path: "/contact", changefreq: "yearly", priority: "0.6" },
-          ...areas.map((c) => ({
-            path: `/work/${c.slug}`,
-            changefreq: "yearly" as const,
-            priority: "0.7",
-          })),
           ...posts.map((p) => ({
             path: `/blog/${p.slug}`,
             changefreq: "yearly" as const,

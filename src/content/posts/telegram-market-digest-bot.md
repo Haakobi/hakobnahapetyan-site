@@ -13,6 +13,10 @@ The table is the product. The language model only adds three to five sentences o
 
 This post is the whole build: one Python file of about 165 lines, the public Binance API, the Telegram Bot API and one call to Claude Haiku.
 
+![A Telegram chat where the bot types and then posts the morning digest with a note and a table of six coins](/blog/telegram-market-digest-bot/digest-arrives.gif)
+
+*What the message looks like in Telegram as it arrives. The table is the real run from 2026-10-28 at 09:53 UTC. The note is an example of the format, written by hand.*
+
 ## What the bot does
 
 1. Fetch 24h tickers, funding rates and funding intervals from Binance USDT perpetual futures. No API key is needed for this data.
@@ -33,7 +37,7 @@ XRP         1.33   +2.73      524  +0.0100/8h
 DOGE      0.0804   +4.66      248  +0.0100/8h
 ```
 
-The bot covers single coins. For spreads between related coins (two different coins that tend to move together) I use [Hedgicore](https://hedgicore.com), which [Robert Yenokyan](https://robertyenokyan.io) built. Disclosure: Robert is a friend and I have early access.
+The bot covers single coins. For spreads between related coins (two different coins that tend to move together) I use [Hedgicore](https://hedgicore.com), built by [Robert Yenokyan](https://robertyenokyan.io). I have early developer access to the Hedgicore API, and [this guide](/blog/hedgicore-alerts-telegram-journal) shows how I send Hedgicore alerts to the same Telegram chat.
 
 ## Step 1: a Telegram bot and your chat id
 
@@ -279,6 +283,10 @@ BTC    81,448.30   +2.25    9,082  +0.0098/8h
 Source: Binance USDT perpetuals, public API. Not advice.
 ```
 
+![The morning digest in a Telegram chat: a bold title with the time, three sentences of notes and the table of six coins](/blog/telegram-market-digest-bot/digest-message.webp)
+
+*The same message in Telegram, built from the real table of 2026-10-28 at 09:53 UTC. The note is an example of the format, not model output.*
+
 ## Testing without an API key
 
 I tested the data steps on real Binance data. For the model step I used a small fake client with the same `messages.create` shape. It replies with a sentence built from the first row of the table it is sent, so the number check sees real numbers.
@@ -303,6 +311,10 @@ class FakeClient:
 ```
 
 The test file runs six checks: a note quoting table numbers passes, a note with 250,000 is caught, a full dry run includes the note, a model exception still sends the table, an invented number drops the note and a fake Telegram token returns `False` after a real 401 from Telegram. All six passed on 2026-10-28.
+
+![Terminal output of the test run: a table of six coins, three dry run messages, a dropped note, a 401 from Telegram and all tests passed](/blog/telegram-market-digest-bot/test-run.webp)
+
+*Real output of test_digest.py on 2026-10-28 at 10:44 UTC, so the prices differ from the table above. The bodies of the three dry run messages are cut for space.*
 
 ## Scheduling
 
