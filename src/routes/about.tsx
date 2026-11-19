@@ -14,6 +14,7 @@ export const Route = createFileRoute("/about")({
           mainEntity: {
             "@type": "Person",
             name: site.name,
+            image: site.url ? `${site.url}${site.avatar}` : undefined,
             jobTitle: site.role,
             description: about.short,
             homeLocation: site.location,
@@ -30,7 +31,14 @@ function AboutPage() {
   return (
     <>
       <Page>
-        <PageTitle title={`I'm ${site.name}.`} intro={about.short} />
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+          <img
+            src={site.avatar}
+            alt={site.name}
+            className="h-28 w-28 shrink-0 rounded-2xl border border-border object-cover sm:h-36 sm:w-36"
+          />
+          <PageTitle title={`I'm ${site.name}.`} intro={about.short} />
+        </div>
         <div className="mt-10 max-w-3xl space-y-5 text-lg leading-relaxed">
           {about.long.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>

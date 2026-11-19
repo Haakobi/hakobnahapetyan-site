@@ -4,20 +4,17 @@
  */
 
 export const site = {
-  // TODO(Hakob): full name, email, domain and profile links.
-  name: "Hakob",
-  url: "",
+  name: "Hakob Nahapetyan",
+  avatar: "/hakob.jpg",
+  url: "https://hakobnahapetyan.com",
   role: "AI engineer, finance automation",
   headline: "AI automation for the money side of a business.",
   tagline:
     "I build the systems that read bank statements, match invoices, watch markets and sort the news, so people only handle the decisions.",
-  email: "hello@example.com",
+  email: "hakob.h.nahapetyan@gmail.com",
   location: "Yerevan, Armenia",
   socials: [
-    { label: "GitHub", href: "https://github.com" },
-    { label: "LinkedIn", href: "https://linkedin.com" },
-    { label: "Substack", href: "https://substack.com" },
-    { label: "Medium", href: "https://medium.com" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/hakob-nahapetyan" },
   ],
 };
 

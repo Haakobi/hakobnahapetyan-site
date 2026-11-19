@@ -13,9 +13,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary font-display text-sm font-bold text-primary-foreground">
-            {site.name.slice(0, 1)}
-          </span>
+          <img src={site.avatar} alt={site.name} className="h-8 w-8 rounded-full border border-border object-cover" />
           <span className="hidden font-display text-[1.05rem] font-semibold sm:inline">{site.name}</span>
         </Link>
         <nav className="flex items-center gap-0.5 text-[0.95rem] sm:gap-1">

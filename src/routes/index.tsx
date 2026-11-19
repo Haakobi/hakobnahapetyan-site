@@ -16,6 +16,7 @@ export const Route = createFileRoute("/")({
           "@type": "Person",
           name: site.name,
           url: site.url || undefined,
+          image: site.url ? `${site.url}${site.avatar}` : undefined,
           jobTitle: site.role,
           description: about.short,
           homeLocation: site.location,
@@ -46,7 +47,14 @@ function Home() {
       <Page>
         <section className="grid items-center gap-12 md:grid-cols-[1.1fr_1fr]">
           <div>
-            <span className="chip">{site.role}</span>
+            <div className="flex items-center gap-3">
+              <img
+                src={site.avatar}
+                alt={site.name}
+                className="h-10 w-10 rounded-full border border-border object-cover"
+              />
+              <span className="chip">{site.role}</span>
+            </div>
             <h1 className="mt-5 text-[2.6rem] leading-[1.04] font-semibold md:text-[3.6rem]">
               {site.headline}
             </h1>
