@@ -11,7 +11,7 @@ export const site = {
   headline: "AI automation for the money side of a business.",
   tagline:
     "I build the systems that read bank statements, match invoices, watch markets and sort the news, so people only handle the decisions.",
-  email: "hakob.h.nahapetyan@gmail.com",
+  email: "info@hakobnahapetyan.com",
   location: "Yerevan, Armenia",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/hakob-nahapetyan" },
